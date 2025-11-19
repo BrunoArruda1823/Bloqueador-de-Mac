@@ -1,0 +1,26 @@
+# Arquivos de log
+logs/*.log
+logs/*.txt
+
+# Arquivos de backup
+backup_*.sql
+backup_*.bat
+backup_*.txt
+backup_*/
+backups/
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.log
+
+# Configurações locais
+.env.local
+config.local.php
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# XAMPP específicos
+c:/xampp/htdocs/bloqueador/logs/
