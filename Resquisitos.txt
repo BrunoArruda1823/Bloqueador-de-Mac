@@ -1,0 +1,175 @@
+Para que o sistema funcione em um servidor Windows e Linux, os requisitos são muito semelhantes, mas há algumas diferenças cruciais na configuração do ambiente e na sintaxe de comandos.
+
+Abaixo estão os requisitos detalhados para ambos os sistemas operacionais:
+
+Requisitos Comuns (Windows e Linux)
+Servidor Web com PHP: A aplicação web (HTML e PHP) precisa de um servidor como Apache ou Nginx com suporte para PHP 7.0 ou superior.
+
+Windows: O método mais fácil é usar pacotes como XAMPP ou WAMP, que já vêm com Apache e PHP pré-instalados e configurados.
+
+Linux: O Apache (apache2 ou httpd) e o PHP devem ser instalados separadamente usando o gerenciador de pacotes (apt-get, yum, etc.).
+
+Python 3: O script executar_comandos.py exige que o Python 3 esteja instalado no servidor.
+
+Bibliotecas: O pacote Paramiko é essencial para a conexão SSH. Ele deve ser instalado com o pip:
+
+Bash
+
+pip install paramiko
+Conectividade de Rede:
+
+O servidor deve conseguir se conectar ao CMTS via SSH na porta 22.
+
+Verifique se não há nenhum firewall bloqueando essa conexão, tanto no servidor quanto no CMTS.
+
+Diferenças e Requisitos Específicos
+Servidor Windows
+Execução do Script (PHP): A sintaxe para executar um comando em segundo plano em PHP no Windows está correta como no seu arquivo executar.php, usando start /b:
+
+PHP
+
+// Sintaxe para Windows
+$command = "start /b python " . escapeshellarg($python_script) . " $cmts_ip " . escapeshellarg($macs_file_path) . " $cmts_type $action_type";
+Permissões de Usuário: O usuário que executa o servidor web (normalmente IUSR ou IIS_IUSRS) deve ter permissão de leitura e execução para o arquivo Python.
+
+Servidor Linux
+Execução do Script (PHP): A sintaxe para executar um comando em segundo plano é diferente. Em vez de start /b, você deve usar & no final do comando.
+
+PHP
+
+// Sintaxe para Linux
+$command = "python " . escapeshellarg($python_script) . " $cmts_ip " . escapeshellarg($macs_file_path) . " $cmts_type $action_type > /dev/null &";
+> /dev/null: Redireciona a saída padrão para o "nada", evitando que o PHP acumule a saída do script.
+
+&: Coloca o processo em segundo plano.
+
+Permissões de Arquivo: Este é um requisito crítico para Linux. O usuário do servidor web (geralmente www-data no Apache em sistemas Debian/Ubuntu) deve ter as permissões corretas.
+
+O arquivo executar_comandos.py deve ter permissão de execução:
+
+Bash
+
+chmod +x executar_comandos.py
+A pasta onde os arquivos .txt temporários são criados deve ter permissão de escrita para o usuário do servidor web:
+
+Bash
+
+sudo chown www-data:www-data /caminho/para/sua/pasta
+sudo chmod 755 /caminho/para/sua/pasta
+(Substitua /caminho/para/sua/pasta pela pasta onde os arquivos do projeto estão.)
+
+Se você planeja mover o projeto para um servidor Linux, a principal alteração que você precisará fazer é no arquivo executar.php. Caso queira, posso fornecer o código atualizado para Linux agora.
+
+
+
+
+
+
+
+
+===============================
+A principal mudança é o uso de uma verificação do sistema operacional (PHP_OS) para determinar a sintaxe correta do comando de execução em segundo plano.
+
+Arquivo executar.php
+Substitua o conteúdo do seu arquivo executar.php pelo código abaixo. Esta versão é mais robusta e portátil.
+
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $cmts_ip = escapeshellarg(trim($_POST['cmts_ip']));
+    $cmts_type = escapeshellarg(trim($_POST['cmts_type']));
+    $action_type = escapeshellarg(trim($_POST['action_type']));
+    $macs = trim($_POST['macs']);
+
+    if (empty($cmts_ip) || empty($macs) || empty($cmts_type) || empty($action_type)) {
+        die("Erro: Todos os campos são obrigatórios.");
+    }
+
+    $macs_filename = 'macs_' . uniqid() . '.txt';
+    $macs_file_path = __DIR__ . '/' . $macs_filename;
+    file_put_contents($macs_file_path, $macs);
+
+    $python_script = __DIR__ . '/executar_comandos.py';
+
+    // === Lógica para determinar o comando com base no SO ===
+    $os = strtoupper(substr(PHP_OS, 0, 3));
+    if ($os === 'WIN') {
+        // Sintaxe para Windows
+        $command = "start /b python " . escapeshellarg($python_script) . " $cmts_ip " . escapeshellarg($macs_file_path) . " $cmts_type $action_type";
+    } else {
+        // Sintaxe para Linux e outros sistemas Unix-like
+        $command = "python " . escapeshellarg($python_script) . " $cmts_ip " . escapeshellarg($macs_file_path) . " $cmts_type $action_type > /dev/null &";
+    }
+
+    pclose(popen($command, 'r'));
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comandos Enviados</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+        h3 {
+            color: #e60014;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 24px;
+            background-color: #e60014;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        .back-button:hover {
+            background-color: #cc0011;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>Comandos enviados para o CMTS.</h3>
+        <p>O processo de execução foi iniciado em segundo plano. Verifique o CMTS para confirmar os resultados.</p>
+        <p>O arquivo temporário '<?php echo $macs_filename; ?>' foi criado para a execução.</p>
+        <a href="index.html" class="back-button">Voltar</a>
+    </div>
+</body>
+</html>
+<?php
+} else {
+    header("Location: index.html");
+    exit();
+}
+?>

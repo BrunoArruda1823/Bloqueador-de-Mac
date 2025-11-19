@@ -1,0 +1,38 @@
+# Arquivos a serem excluídos do backup
+# Este arquivo é usado pelo script backup_sistema.bat
+
+# Arquivos temporários do Windows
+*.tmp
+*.temp
+*.bak
+
+# Logs pesados (já são backupados automaticamente)
+logs/*.log
+*.log
+
+# Arquivos de IDE e desenvolvimento
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Cache do PHP
+cache/
+*.cache
+
+# Arquivos de backup antigos
+backup_*
+*.backup
+
+# Arquivos de sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Diretórios desnecessários
+node_modules/
+vendor/
+.pytest_cache/
+__pycache__/

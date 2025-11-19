@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="shortcut icon" href="icone_claro.ico" type="image/x-icon">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle CMTS - Claro Telecomunicações</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            text-align: left;
+        }
+        h2 {
+            color: #e60014;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        form {
+            display: grid;
+            grid-gap: 20px;
+        }
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+        input, textarea, select {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #e60014;
+            outline: none;
+            box-shadow: 0 0 6px rgba(230, 0, 20, 0.5);
+        }
+        button {
+            padding: 14px 24px;
+            background-color: #e60014;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        button:hover {
+            background-color: #cc0011;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg fill="%23333" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 20px;
+            padding-right: 35px;
+        }
+        .container:hover {
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+        }
+        .report-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 24px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        .report-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Controle CMTS - Claro Telecomunicações</h2>
+        <form action="executar.php" method="post">
+            <label for="cmts_ip">IP do CMTS:</label>
+            <input type="text" id="cmts_ip" name="cmts_ip" placeholder="ex: 189.6.1.218" required>
+
+            <label for="cmts_type">Modelo de CMTS:</label>
+            <select id="cmts_type" name="cmts_type">
+                <option value="cisco">Cisco</option>
+                <option value="arris">ARRIS/CASA</option>
+            </select>
+
+            <label for="action_type">Ação:</label>
+            <select id="action_type" name="action_type">
+                <option value="block">Bloquear</option>
+                <option value="unblock">Desbloquear</option>
+            </select>
+
+            <label for="ssh_user">Usuário SSH:</label>
+            <input type="text" id="ssh_user" name="ssh_user" required>
+
+            <label for="ssh_pass">Senha SSH:</label>
+            <input type="password" id="ssh_pass" name="ssh_pass" required>
+
+            <input type="checkbox" id="remember_pass" name="remember_pass">
+            <label for="remember_pass">Lembrar senha neste navegador</label>
+
+            <label for="macs">Digite os MACs (um por linha):</label>
+            <textarea id="macs" name="macs" rows="8" cols="40" placeholder="e820.e2a9.5816
+xxxx.xxxx.xxxx
+..." required></textarea>
+
+            <button type="submit">Executar Comandos</button>
+        </form>
+
+        <form action="gerar_relatorio.php" method="GET" style="text-align:center;">
+            <button type="submit" class="report-button">Gerar Relatório de MACs Bloqueados</button>
+        </form>
+    </div>
+
+   <script>
+       document.addEventListener('DOMContentLoaded', (event) => {
+           const sshUser = document.getElementById('ssh_user');
+           const sshPass = document.getElementById('ssh_pass');
+           const rememberPass = document.getElementById('remember_pass');
+
+           // Carregar o usuário e senha do local storage
+           if (localStorage.getItem('ssh_user')) {
+               sshUser.value = localStorage.getItem('ssh_user');
+           }
+           if (localStorage.getItem('ssh_pass')) {
+               sshPass.value = localStorage.getItem('ssh_pass');
+               rememberPass.checked = true;
+           }
+
+           // Salvar o usuário e senha no local storage ao enviar o formulário
+           document.querySelector('form').addEventListener('submit', (e) => {
+               if (rememberPass.checked) {
+                   localStorage.setItem('ssh_user', sshUser.value);
+                   localStorage.setItem('ssh_pass', sshPass.value);
+               } else {
+                   localStorage.removeItem('ssh_user');
+                   localStorage.removeItem('ssh_pass');
+               }
+           });
+       });
+   </script>
+</body>
+</html>

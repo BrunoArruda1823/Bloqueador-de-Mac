@@ -1,0 +1,10 @@
+[2025-08-28 20:07:49] [WARNING] IP: ::1 - UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Sa - Padrão de ataque detectado: /(<script|javascript:|onload|onerror)/i em input: <script>alert("xss")</script>
+[2025-08-28 20:07:49] [WARNING] IP: ::1 - UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Sa - Padrão de ataque detectado: /(rm|del|format|shutdown)/i em input: rm -rf /
+[2025-08-28 20:07:49] [WARNING] IP: ::1 - UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Sa - Padrão de ataque detectado: /(\.\.|\/etc\/|\/bin\/)/ em input: ../../../etc/passwd
+[2025-09-01 19:49:24] [WARNING] IP: 127.0.0.1 - UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Sa - Falha de autenticação SSH para IP: 189.63.1.22
+[2025-09-03 10:50:32] [WARNING] IP: 127.0.0.1 - UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Sa - Falha de autenticação SSH para IP: 189.6.1.218
+[2025-09-04 10:55:00] [WARNING] IP: 127.0.0.1 - UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Sa - IP CMTS inválido: ' OR 1=1--
+[2025-09-04 10:55:07] [WARNING] IP: 127.0.0.1 - UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Sa - Usuário SSH suspeito: ' OR 1=1--
+[2025-09-19 14:30:30] [WARNING] IP: 127.0.0.1 - UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Sa - Padrão de ataque detectado: /(\|\||&&|;|\$\(|\`)/ em input: 54:47:CC:4A;B4:E6
+[2025-09-19 14:30:30] [WARNING] IP: 127.0.0.1 - UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Sa - Tentativa de ataque detectada no campo: macs
+[2025-10-01 11:42:42] [WARNING] IP: 127.0.0.1 - UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Sa - Falha de autenticação SSH para IP: 189.6.1.18
