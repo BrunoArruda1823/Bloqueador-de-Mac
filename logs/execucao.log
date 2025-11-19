@@ -2509,4 +2509,12 @@ Processo aberto com sucesso, fechando handle...
 [2025-11-19 13:18:06] Comando Python: python [SCRIPT] [IP] [MACS] [arris] [desbloqueio] [USER] [PASS]
 [2025-11-19 13:18:06] EXECUÇÃO BACKGROUND (Windows) - SO: WINNT, Comando: start /b "" python ^"C:^\xampp^\htdocs^\bloqueador/executar_comandos.py^" ^"189.63.1.90^" ^"A8705D77B78E^" ^"arris^" ^"desbloqueio^" ^"f204973^" ^"Tnctnctnc@2021^"
 Processo aberto com sucesso, fechando handle...
-[2025-11-19 13:18:11] CMTS salvo/atualizado: IP=189.63.1.62, Nome=GOIHZNCMT01, Tipo=cisco
+[2025-11-19 13:18:11] CMTS salvo/atualizado: IP=189.63.1.62, Nome=GOIHZNCMT01, Tipo=cisco[2025-11-19 15:55:52] Tentativa de execução detectada
+[2025-11-19 15:55:52] VERIFICACAO ARQUIVOS - PHP Test script: EXISTS at C:\xampp\htdocs\bloqueador/testar_autenticacao.py
+[2025-11-19 15:55:52] VERIFICACAO ARQUIVOS - Python Exec script: EXISTS at C:\xampp\htdocs\bloqueador/executar_comandos.py
+[2025-11-19 15:55:52] Comando de auth: python [SCRIPT] [IP] [USER] [PASS]
+[2025-11-19 15:55:52] EXECUTANDO COMANDO AUTH: python ^"C:^\xampp^\htdocs^\bloqueador/testar_autenticacao.py^" ^"187.123.26.42^" ^"f204973^" ^"Tnctnctnc@2021^"
+[2025-11-19 15:55:54] Resultado auth: SUCESSO
+[2025-11-19 15:55:54] Comando Python: python [SCRIPT] [IP] [MACS] [cisco] [desbloqueio] [USER] [PASS]
+[2025-11-19 15:55:54] EXECUÇÃO BACKGROUND (Windows) - SO: WINNT, Comando: start /b "" python ^"C:^\xampp^\htdocs^\bloqueador/executar_comandos.py^" ^"187.123.26.42^" ^"B4F267336BD8^" ^"cisco^" ^"desbloqueio^" ^"f204973^" ^"Tnctnctnc@2021^"
+Processo aberto com sucesso, fechando handle...

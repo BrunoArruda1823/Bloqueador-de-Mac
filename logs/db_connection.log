@@ -1780,3 +1780,7 @@ Configuração: Host=localhost, User=claro, DB=bloqueador, ENV=development
 [2025-11-19 13:18:28] CONEXAO DB SUCEDIDA
 [2025-11-19 13:18:35] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
 [2025-11-19 13:18:35] CONEXAO DB SUCEDIDA
+[2025-11-19 15:55:45] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 15:55:45] CONEXAO DB SUCEDIDA
+[2025-11-19 15:55:52] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 15:55:52] CONEXAO DB SUCEDIDA
