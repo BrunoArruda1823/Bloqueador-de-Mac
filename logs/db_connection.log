@@ -1652,3 +1652,131 @@ Configuração: Host=localhost, User=claro, DB=bloqueador, ENV=development
 [2025-11-19 12:30:54] CONEXAO DB SUCEDIDA
 [2025-11-19 12:30:59] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
 [2025-11-19 12:30:59] CONEXAO DB SUCEDIDA
+[2025-11-19 12:52:38] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:52:38] CONEXAO DB SUCEDIDA
+[2025-11-19 12:52:51] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:52:51] CONEXAO DB SUCEDIDA
+[2025-11-19 12:52:56] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:52:56] CONEXAO DB SUCEDIDA
+[2025-11-19 12:53:02] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:53:02] CONEXAO DB SUCEDIDA
+[2025-11-19 12:54:27] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:54:27] CONEXAO DB SUCEDIDA
+[2025-11-19 12:54:34] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:54:34] CONEXAO DB SUCEDIDA
+[2025-11-19 12:54:45] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:54:45] CONEXAO DB SUCEDIDA
+[2025-11-19 12:54:56] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:54:56] CONEXAO DB SUCEDIDA
+[2025-11-19 12:55:14] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:55:14] CONEXAO DB SUCEDIDA
+[2025-11-19 12:55:18] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:55:18] CONEXAO DB SUCEDIDA
+[2025-11-19 12:55:24] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:55:24] CONEXAO DB SUCEDIDA
+[2025-11-19 12:55:30] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:55:30] CONEXAO DB SUCEDIDA
+[2025-11-19 12:55:35] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:55:35] CONEXAO DB SUCEDIDA
+[2025-11-19 12:56:12] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 12:56:12] CONEXAO DB SUCEDIDA
+[2025-11-19 13:08:29] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:08:29] CONEXAO DB SUCEDIDA
+[2025-11-19 13:08:38] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:08:38] CONEXAO DB SUCEDIDA
+[2025-11-19 13:08:45] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:08:45] CONEXAO DB SUCEDIDA
+[2025-11-19 13:08:48] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:08:48] CONEXAO DB SUCEDIDA
+[2025-11-19 13:08:55] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:08:55] CONEXAO DB SUCEDIDA
+[2025-11-19 13:09:01] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:09:01] CONEXAO DB SUCEDIDA
+[2025-11-19 13:09:05] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:09:05] CONEXAO DB SUCEDIDA
+[2025-11-19 13:09:08] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:09:08] CONEXAO DB SUCEDIDA
+[2025-11-19 13:09:13] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:09:13] CONEXAO DB SUCEDIDA
+[2025-11-19 13:09:18] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:09:18] CONEXAO DB SUCEDIDA
+[2025-11-19 13:09:24] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:09:24] CONEXAO DB SUCEDIDA
+[2025-11-19 13:09:29] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:09:29] CONEXAO DB SUCEDIDA
+[2025-11-19 13:09:36] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:09:36] CONEXAO DB SUCEDIDA
+[2025-11-19 13:09:40] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:09:40] CONEXAO DB SUCEDIDA
+[2025-11-19 13:09:46] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:09:46] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:09] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:09] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:14] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:14] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:19] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:19] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:24] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:24] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:29] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:29] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:29] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:29] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:38] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:38] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:42] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:42] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:44] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:44] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:49] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:49] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:54] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:54] CONEXAO DB SUCEDIDA
+[2025-11-19 13:16:59] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:16:59] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:03] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:03] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:04] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:04] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:10] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:10] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:11] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:11] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:16] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:16] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:21] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:21] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:26] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:26] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:26] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:26] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:31] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:32] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:32] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:32] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:36] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:36] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:37] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:37] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:42] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:42] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:44] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:44] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:48] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:48] CONEXAO DB SUCEDIDA
+[2025-11-19 13:17:55] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:17:55] CONEXAO DB SUCEDIDA
+[2025-11-19 13:18:00] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:18:00] CONEXAO DB SUCEDIDA
+[2025-11-19 13:18:04] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:18:04] CONEXAO DB SUCEDIDA
+[2025-11-19 13:18:11] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:18:11] CONEXAO DB SUCEDIDA
+[2025-11-19 13:18:16] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:18:16] CONEXAO DB SUCEDIDA
+[2025-11-19 13:18:17] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:18:17] CONEXAO DB SUCEDIDA
+[2025-11-19 13:18:28] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:18:28] CONEXAO DB SUCEDIDA
+[2025-11-19 13:18:35] TENTATIVA CONEXAO DB - Host: localhost, User: claro, DB: bloqueador
+[2025-11-19 13:18:35] CONEXAO DB SUCEDIDA
