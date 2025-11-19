@@ -97,14 +97,89 @@
             transform: translateY(-2px);
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
         }
+
+        /* Estilos para o autocomplete */
+        .autocomplete-container {
+            position: relative;
+        }
+        .autocomplete-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .autocomplete-input:focus {
+            border-color: #e60014;
+            outline: none;
+            box-shadow: 0 0 6px rgba(230, 0, 20, 0.5);
+        }
+        .autocomplete-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        .autocomplete-item {
+            padding: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s;
+        }
+        .autocomplete-item:hover,
+        .autocomplete-item.highlighted {
+            background-color: #f5f5f5;
+        }
+        .autocomplete-item:last-child {
+            border-bottom: none;
+        }
+        .autocomplete-item .cmts-ip {
+            font-weight: bold;
+            color: #e60014;
+        }
+        .autocomplete-item .cmts-name {
+            font-size: 14px;
+            color: #666;
+        }
+        .autocomplete-item .cmts-tipo {
+            font-size: 12px;
+            color: #999;
+            float: right;
+        }
+        .no-results {
+            padding: 12px;
+            color: #999;
+            font-style: italic;
+        }
+        .loading {
+            padding: 12px;
+            color: #666;
+            font-style: italic;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <h2>Controle CMTS - Claro Telecomunicações</h2>
         <form action="executar.php" method="post">
-            <label for="cmts_ip">IP do CMTS:</label>
-            <input type="text" id="cmts_ip" name="cmts_ip" placeholder="ex: 189.6.1.218" required>
+            <div class="autocomplete-container">
+                <label for="cmts_ip_input">CMTS (IP ou Nome):</label>
+                <input type="text" id="cmts_ip_input" class="autocomplete-input"
+                       placeholder="Digite o IP ou nome do CMTS (ex: 189.6.1.218 ou CMTS-SP-001)"
+                       autocomplete="off" required>
+                <input type="hidden" id="cmts_ip" name="cmts_ip">
+                <div id="cmts_dropdown" class="autocomplete-dropdown"></div>
+            </div>
 
             <label for="cmts_type">Modelo de CMTS:</label>
             <select id="cmts_type" name="cmts_type">
@@ -115,7 +190,7 @@
             <label for="action_type">Ação:</label>
             <select id="action_type" name="action_type">
                 <option value="block">Bloquear</option>
-                <option value="unblock">Desbloquear</option>
+                <option value="unblock" selected>Desbloquear</option>
             </select>
 
             <label for="ssh_user">Usuário SSH:</label>
@@ -145,6 +220,18 @@ xxxx.xxxx.xxxx
            const sshUser = document.getElementById('ssh_user');
            const sshPass = document.getElementById('ssh_pass');
            const rememberPass = document.getElementById('remember_pass');
+           const macsTextarea = document.getElementById('macs');
+           
+           // Elementos do autocomplete
+           const cmtsInput = document.getElementById('cmts_ip_input');
+           const cmtsHidden = document.getElementById('cmts_ip');
+           const cmtsDropdown = document.getElementById('cmts_dropdown');
+           const cmtsType = document.getElementById('cmts_type');
+
+           // Variáveis para o autocomplete
+           let currentSuggestions = [];
+           let highlightedIndex = -1;
+           let debounceTimer = null;
 
            // Carregar o usuário e senha do local storage
            if (localStorage.getItem('ssh_user')) {
@@ -155,8 +242,227 @@ xxxx.xxxx.xxxx
                rememberPass.checked = true;
            }
 
+           // Função para aplicar máscara de MAC em uma linha
+           function formatMacLine(line) {
+               // Remove todos os caracteres não alfanuméricos
+               let cleanLine = line.replace(/[^a-fA-F0-9]/g, '');
+               
+               // Limita a 12 caracteres (MAC tem 6 bytes = 12 hex digits)
+               cleanLine = cleanLine.substring(0, 12);
+               
+               // Aplica a máscara XX:XX:XX:XX:XX:XX
+               let formatted = '';
+               for (let i = 0; i < cleanLine.length; i++) {
+                   if (i > 0 && i % 2 === 0) {
+                       formatted += ':';
+                   }
+                   formatted += cleanLine[i].toUpperCase();
+               }
+               
+               return formatted;
+           }
+
+           // Função para aplicar máscara em todo o texto do textarea
+           function formatMacText(text) {
+               const lines = text.split('\n');
+               const formattedLines = lines.map(line => formatMacLine(line));
+               return formattedLines.join('\n');
+           }
+
+           // Event listener para o campo MACs
+           macsTextarea.addEventListener('input', function(e) {
+               const cursorPosition = e.target.selectionStart;
+               const currentText = e.target.value;
+               const formattedText = formatMacText(currentText);
+               
+               // Only update if the text changed
+               if (currentText !== formattedText) {
+                   e.target.value = formattedText;
+                   
+                   // Try to maintain cursor position (approximate)
+                   const newPosition = Math.min(cursorPosition + (formattedText.length - currentText.length), formattedText.length);
+                   e.target.setSelectionRange(newPosition, newPosition);
+               }
+           });
+
+           // Event listener para preservar formatação ao colar texto
+           macsTextarea.addEventListener('paste', function(e) {
+               setTimeout(() => {
+                   const formattedText = formatMacText(e.target.value);
+                   if (e.target.value !== formattedText) {
+                       e.target.value = formattedText;
+                   }
+               }, 10);
+           });
+
+           // === FUNCIONALIDADE DO AUTOCOMPLETE ===
+           
+           // Função para buscar CMTS no servidor
+           async function buscarCMTS(termo) {
+               try {
+                   const response = await fetch(`buscar_cmts.php?termo=${encodeURIComponent(termo)}`);
+                   const data = await response.json();
+                   
+                   if (data.success) {
+                       return data.data;
+                   }
+                   return [];
+               } catch (error) {
+                   console.error('Erro ao buscar CMTS:', error);
+                   return [];
+               }
+           }
+
+           // Função para exibir dropdown com sugestões
+           function exibirDropdown(suggestions) {
+               cmtsDropdown.innerHTML = '';
+               currentSuggestions = suggestions;
+               highlightedIndex = -1;
+
+               if (suggestions.length === 0) {
+                   cmtsDropdown.innerHTML = '<div class="no-results">Nenhum CMTS encontrado</div>';
+               } else {
+                   suggestions.forEach((suggestion, index) => {
+                       const item = document.createElement('div');
+                       item.className = 'autocomplete-item';
+                       item.setAttribute('data-index', index);
+                       item.innerHTML = `
+                           <span class="cmts-ip">${suggestion.ip_address}</span>
+                           <span class="cmts-tipo">${suggestion.tipo_cmts?.toUpperCase() || 'N/A'}</span>
+                           <div class="cmts-name">${suggestion.nome_cmts}</div>
+                       `;
+                       item.addEventListener('click', () => selecionarCMTS(index));
+                       cmtsDropdown.appendChild(item);
+                   });
+               }
+               
+               cmtsDropdown.style.display = 'block';
+           }
+
+           // Função para selecionar um CMTS
+           function selecionarCMTS(index) {
+               if (index >= 0 && index < currentSuggestions.length) {
+                   const suggestion = currentSuggestions[index];
+                   cmtsInput.value = suggestion.display_text;
+                   cmtsHidden.value = suggestion.ip_address;
+                   
+                   // Se o tipo do CMTS foi identificado, selecionar automaticamente
+                   if (suggestion.tipo_cmts) {
+                       cmtsType.value = suggestion.tipo_cmts;
+                   }
+                   
+                   ocultarDropdown();
+               }
+           }
+
+           // Função para ocultar dropdown
+           function ocultarDropdown() {
+               cmtsDropdown.style.display = 'none';
+               currentSuggestions = [];
+               highlightedIndex = -1;
+           }
+
+           // Função para destacar item
+           function destacarItem(index) {
+               const items = cmtsDropdown.querySelectorAll('.autocomplete-item');
+               items.forEach((item, i) => {
+                   if (i === index) {
+                       item.classList.add('highlighted');
+                   } else {
+                       item.classList.remove('highlighted');
+                   }
+               });
+           }
+
+           // Event listeners para o campo de autocomplete
+           cmtsInput.addEventListener('input', function() {
+               const termo = this.value.trim();
+               
+               // Limpar valor do campo oculto se o texto foi limpo
+               if (!termo) {
+                   cmtsHidden.value = '';
+               }
+
+               // Debounce para evitar muitas requisições
+               clearTimeout(debounceTimer);
+               debounceTimer = setTimeout(async () => {
+                   if (termo.length >= 2) {
+                       cmtsDropdown.innerHTML = '<div class="loading">Buscando CMTS...</div>';
+                       cmtsDropdown.style.display = 'block';
+                       
+                       const suggestions = await buscarCMTS(termo);
+                       exibirDropdown(suggestions);
+                   } else {
+                       ocultarDropdown();
+                   }
+               }, 300);
+           });
+
+           cmtsInput.addEventListener('keydown', function(e) {
+               const items = cmtsDropdown.querySelectorAll('.autocomplete-item');
+               
+               switch (e.key) {
+                   case 'ArrowDown':
+                       e.preventDefault();
+                       if (currentSuggestions.length > 0) {
+                           highlightedIndex = (highlightedIndex + 1) % currentSuggestions.length;
+                           destacarItem(highlightedIndex);
+                       }
+                       break;
+                       
+                   case 'ArrowUp':
+                       e.preventDefault();
+                       if (currentSuggestions.length > 0) {
+                           highlightedIndex = highlightedIndex <= 0 ? currentSuggestions.length - 1 : highlightedIndex - 1;
+                           destacarItem(highlightedIndex);
+                       }
+                       break;
+                       
+                   case 'Enter':
+                       e.preventDefault();
+                       if (highlightedIndex >= 0) {
+                           selecionarCMTS(highlightedIndex);
+                       }
+                       break;
+                       
+                   case 'Escape':
+                       ocultarDropdown();
+                       break;
+               }
+           });
+
+           // Ocultar dropdown ao clicar fora
+           document.addEventListener('click', function(e) {
+               if (!cmtsInput.contains(e.target) && !cmtsDropdown.contains(e.target)) {
+                   ocultarDropdown();
+               }
+           });
+
+           // Limpar seleção ao limpar o campo
+           cmtsInput.addEventListener('input', function() {
+               if (!this.value.trim()) {
+                   cmtsHidden.value = '';
+                   ocultarDropdown();
+               }
+           });
+
            // Salvar o usuário e senha no local storage ao enviar o formulário
            document.querySelector('form').addEventListener('submit', (e) => {
+               // Validar se um CMTS foi selecionado ou se é um IP manual
+               const termo = cmtsInput.value.trim();
+               if (termo && !cmtsHidden.value) {
+                   // Não tem valor no campo oculto, validar se é um IP válido
+                   const ipRegex = /^(\d{1,3}\.){3}\d{1,3}$/;
+                   if (!ipRegex.test(termo)) {
+                       e.preventDefault();
+                       alert('Por favor, selecione um CMTS da lista ou digite um IP válido.');
+                       cmtsInput.focus();
+                       return;
+                   } else {
+                       cmtsHidden.value = termo;
+                   }
+               }
+
                if (rememberPass.checked) {
                    localStorage.setItem('ssh_user', sshUser.value);
                    localStorage.setItem('ssh_pass', sshPass.value);

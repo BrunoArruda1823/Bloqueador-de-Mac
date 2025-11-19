@@ -1,0 +1,12 @@
+===================================================
+   BACKUP CMTS BLOQUEADOR - INFORMAÇÕES
+===================================================
+
+Data/Hora: 19/11/2025 16:43:12
+Banco de dados: bloqueador
+Arquivo: bloqueador_backup.sql
+Tamanho: 540.88 KB
+Tabelas: 6
+
+PARA RESTAURAR:
+mysql -u claro -p bloqueador < bloqueador_backup.sql
